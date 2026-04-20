@@ -1,0 +1,943 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>（仮称）緑風の丘風力発電事業 - 環境影響評価</title>
+    <style>
+        /* ====================================
+           基本設定
+           ==================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif;
+            font-size: 14px;
+            line-height: 1.8;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+
+        /* ====================================
+           レイアウト
+           ==================================== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #fff;
+        }
+
+        /* ====================================
+           ヘッダー
+           ==================================== */
+        .page-header {
+            background: linear-gradient(135deg, #00b050 0%, #00843a 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            margin-bottom: 30px;
+            border-radius: 8px;
+        }
+
+        .page-header h1 {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            font-size: 16px;
+            opacity: 0.95;
+        }
+
+        /* ====================================
+           ナビゲーション
+           ==================================== */
+        .quick-nav {
+            background-color: #f9f9f9;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            border-left: 4px solid #00b050;
+        }
+
+        .quick-nav h2 {
+            font-size: 16px;
+            margin-bottom: 15px;
+            color: #00b050;
+        }
+
+        .quick-nav-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            list-style: none;
+        }
+
+        .quick-nav-list li {
+            flex: 0 0 calc(33.333% - 10px);
+        }
+
+        .quick-nav-list a {
+            display: block;
+            padding: 10px 15px;
+            background-color: white;
+            color: #00b050;
+            text-decoration: none;
+            border-radius: 4px;
+            border: 1px solid #00b050;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .quick-nav-list a:hover {
+            background-color: #00b050;
+            color: white;
+        }
+
+        /* ====================================
+           セクション
+           ==================================== */
+        .section {
+            margin-bottom: 50px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            color: #00b050;
+            border-left: 5px solid #00b050;
+            padding-left: 15px;
+            margin-bottom: 20px;
+        }
+
+        .section-content {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        /* ====================================
+           情報ボックス
+           ==================================== */
+        .info-box {
+            background-color: #f0f9f4;
+            border: 2px solid #00b050;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .info-box-title {
+            background-color: #00b050;
+            color: white;
+            padding: 10px 15px;
+            margin: -20px -20px 15px -20px;
+            border-radius: 6px 6px 0 0;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        /* ====================================
+           テーブル
+           ==================================== */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background-color: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .data-table th {
+            background-color: #00b050;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: bold;
+        }
+
+        .data-table td {
+            padding: 12px;
+            border: 1px solid #ddd;
+        }
+
+        .data-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .data-table tr:hover {
+            background-color: #f0f9f4;
+        }
+
+        /* ====================================
+           環境保全措置リスト
+           ==================================== */
+        .measure-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .measure-list li {
+            padding: 10px 10px 10px 40px;
+            margin-bottom: 10px;
+            background-color: #f9f9f9;
+            border-left: 3px solid #00b050;
+            position: relative;
+        }
+
+        .measure-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 15px;
+            color: #00b050;
+            font-weight: bold;
+        }
+
+        /* ====================================
+           ページトップへ戻るボタン
+           ==================================== */
+        .page-top-link {
+            display: inline-block;
+            margin: 20px 0;
+            padding: 10px 20px;
+            background-color: #00b050;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: all 0.3s;
+            float: right;
+        }
+
+        .page-top-link:hover {
+            background-color: #00843a;
+        }
+
+        /* ====================================
+           注釈
+           ==================================== */
+        .note {
+            font-size: 12px;
+            color: #666;
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #f9f9f9;
+            border-left: 3px solid #ccc;
+        }
+
+        /* ====================================
+           レスポンシブ対応
+           ==================================== */
+        @media (max-width: 768px) {
+            .quick-nav-list li {
+                flex: 0 0 100%;
+            }
+
+            .page-header h1 {
+                font-size: 22px;
+            }
+
+            .section-title {
+                font-size: 20px;
+            }
+
+            .data-table {
+                font-size: 12px;
+            }
+
+            .data-table th,
+            .data-table td {
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- ヘッダー -->
+        <header class="page-header">
+            <h1>（仮称）緑風の丘風力発電事業</h1>
+            <p>環境影響評価</p>
+        </header>
+
+        <!-- クイックナビゲーション -->
+        <nav class="quick-nav">
+            <h2>📑 目次 - 各項目へジャンプ</h2>
+            <ul class="quick-nav-list">
+                <li><a href="#project">▼事業の目的及び内容</a></li>
+                <li><a href="#assessment">▼環境影響評価</a></li>
+                <li><a href="#noise">▼騒音</a></li>
+                <li><a href="#vibration">▼振動</a></li>
+                <li><a href="#infrasound">▼超低周波音</a></li>
+                <li><a href="#water">▼水の濁り</a></li>
+                <li><a href="#topography">▼地形及び地質</a></li>
+                <li><a href="#shadow">▼風車の影</a></li>
+                <li><a href="#biodiversity">▼生物多様性</a></li>
+                <li><a href="#landscape">▼景観</a></li>
+                <li><a href="#recreation">▼触れ合いの場</a></li>
+                <li><a href="#waste">▼廃棄物等</a></li>
+                <li><a href="#followup">▼事後調査</a></li>
+                <li><a href="#qa">▼質問・意見</a></li>
+            </ul>
+        </nav>
+
+        <!-- 事業の目的及び内容 -->
+        <section id="project" class="section">
+            <h2 class="section-title">事業の目的及び内容</h2>
+            
+            <div class="info-box">
+                <div class="info-box-title">事業の目的</div>
+                <p>本事業は、地域資源である風力を活用し、持続可能なエネルギー供給を通じて地域社会と共に発展することを目的とします。単なる電力供給施設としてではなく、地域住民・自治体・事業者が協働し、環境保全と地域振興を両立させる<strong style="color: #00b050;">「地域共生型風力発電事業」</strong>となることを目指しています。</p>
+            </div>
+
+            <h3 style="margin-top: 30px; margin-bottom: 15px; color: #00b050;">事業計画の概要</h3>
+            <table class="data-table">
+                <tr>
+                    <th style="width: 30%;">項目</th>
+                    <th>内容</th>
+                </tr>
+                <tr>
+                    <td>名称</td>
+                    <td><strong>（仮称）緑風の丘風力発電事業</strong></td>
+                </tr>
+                <tr>
+                    <td>原動力の種類</td>
+                    <td>風力（陸上）</td>
+                </tr>
+                <tr>
+                    <td>総発電量</td>
+                    <td>●●,000 kW</td>
+                </tr>
+                <tr>
+                    <td>単機出力</td>
+                    <td>●,000 kW</td>
+                </tr>
+                <tr>
+                    <td>基数</td>
+                    <td>● 基</td>
+                </tr>
+                <tr>
+                    <td>対象事業実施区域の面積</td>
+                    <td>約 ●● ha</td>
+                </tr>
+                <tr>
+                    <td>所在地</td>
+                    <td>●●県●●市</td>
+                </tr>
+                <tr>
+                    <td>工事開始時期</td>
+                    <td>令和●●年●●月</td>
+                </tr>
+                <tr>
+                    <td>運転開始時期</td>
+                    <td>令和●●年●●月</td>
+                </tr>
+            </table>
+
+            <h3 style="margin-top: 30px; margin-bottom: 15px; color: #00b050;">風力発電機の概要</h3>
+            <table class="data-table">
+                <tr>
+                    <th style="width: 30%;">項目</th>
+                    <th>内容</th>
+                </tr>
+                <tr>
+                    <td>風車型式</td>
+                    <td>水平軸・三枚羽根・ギアレス型</td>
+                </tr>
+                <tr>
+                    <td>ロータ直径</td>
+                    <td>●● m</td>
+                </tr>
+                <tr>
+                    <td>ハブ高さ</td>
+                    <td>●● m</td>
+                </tr>
+                <tr>
+                    <td>年間予想発電量</td>
+                    <td>約 ● 億 kWh</td>
+                </tr>
+            </table>
+
+<br>
+<style>
+  .detail-link {
+    font-weight: bold;          /* 太字 */
+    text-decoration: underline; /* 下線 */
+    text-underline-offset: 3px; /* 下線を少し下にして読みやすく */
+    margin-top: 8px;            /* 1行分の空白（任意） */
+  }
+</style>
+
+<div class="detail-link">▼詳細は評価書 P●～● に記載</div>
+
+
+            <a href="#" class="page-top-link">▲ ページTOPへ</a>
+            <div style="clear: both;"></div>
+        </section>
+
+        <!-- 環境影響評価 -->
+        <section id="assessment" class="section">
+            <h2 class="section-title">環境影響評価について</h2>
+            
+            <div class="info-box">
+                <div class="info-box-title">環境影響評価の概要</div>
+                
+                <h4 style="margin: 15px 0 10px; color: #00b050;">● 対象事業実施区域及びその周囲の状況把握</h4>
+                <p>環境影響評価の項目並びに調査、予測及び評価の手法を検討するに当たって必要と考えられる範囲を対象に、既存文献等により以下の項目について調査しました。</p>
+                
+                <ul class="measure-list" style="margin-top: 15px;">
+                    <li>大気環境、水環境、土壌及び地盤、地形及び地質、動植物、生態系、景観、人と自然との触れ合いの活動の場及び一般環境中の放射性物質の状況</li>
+                    <li>人口及び産業、土地利用、河川、湖沼、海域の利用並びに地下水の利用、交通、学校、病院、住宅等の配置、下水道の整備及び廃棄物の状況</li>
+                    <li>環境の保全を目的とした法令等による指定地域、規制基準、施策</li>
+                </ul>
+<br>
+<div class="detail-link">▼詳細は評価書 P●～● に記載</div>
+
+                <h4 style="margin: 25px 0 10px; color: #00b050;">● 対象事業に係る環境影響評価の項目</h4>
+                <p>環境影響評価を行う項目は、関係法令に基づき、対象事業の特性と対象事業実施区域及びその周囲の地域特性を踏まえ選定しました。</p>
+<br>
+<div class="detail-link">▼詳細は評価書 P●～● に記載</div>
+
+            </div>
+
+            <div class="info-box" style="margin-top: 20px;">
+                <div class="info-box-title">調査、予測及び評価の手法</div>
+                
+                <h4 style="margin: 15px 0 10px; color: #00b050;">● 調査、予測の手法</h4>
+                <p>発電所の建設工事及び稼働による環境変化が予想される環境要素について、既存文献等の収集、整理及び解析並びに現地調査により現況を把握し、どの程度影響があるかを予測し、環境保全に対して配慮すべき事項を検討しました。また、環境要素の項目によっては、専門家等の助言を踏まえ、調査及び予測を行いました。</p>
+
+                <h4 style="margin: 25px 0 10px; color: #00b050;">● 評価の手法</h4>
+                <p>調査及び予測の結果を踏まえ、環境影響が実行可能な範囲内で回避又は低減されているか、環境保全についての配慮が適正になされているか検討、評価しました。</p>
+                <p>また、国又は地方公共団体による環境基準や環境保全上の規制基準等の環境保全施策に対して整合が図られているかを検討、評価しました。</p>
+<br>
+<div class="detail-link">▼詳細は評価書 P●～● に記載</div>
+
+            </div>
+
+            <a href="#" class="page-top-link">▲ ページTOPへ</a>
+            <div style="clear: both;"></div>
+        </section>
+
+        <!-- 騒音 -->
+        <section id="noise" class="section">
+            <h2 class="section-title">騒音</h2>
+            
+            <div class="info-box">
+                <div class="info-box-title">評価結果</div>
+                
+                <h4 style="margin: 15px 0 10px; color: #00b050;">工事中の騒音</h4>
+                <p><strong>工事用資材等の搬出入に伴う騒音</strong>の予測値は、評価の指標とした環境基準を下回っていることから、基準又は目標との整合が図られているものと考えます。</p>
+                <p><strong>建設機械の稼働に伴う騒音</strong>の予測値は、評価の指標とした環境基準を下回っていることから、基準又は目標との整合が図られているものと考えます。</p>
+                <p>また、環境保全措置を講じることにより、実行可能な範囲で影響の低減が図られているものと考えます。</p>
+
+                <h4 style="margin: 25px 0 10px; color: #00b050;">施設稼働時の騒音</h4>
+                <p><strong>施設の稼働に伴う騒音</strong>の予測値は各季節の予測地点において指針値を下回っており、基準又は目標との整合性が図られているものと考えます。</p>
+                <p>また、環境保全措置を講じることにより実行可能な範囲内での影響の低減が図られているものと考えます。</p>
+            </div>
+
+            <h3 style="margin-top: 30px; margin-bottom: 15px; color: #00b050;">予測結果</h3>
+            
+            <h4 style="margin: 20px 0 10px;">工事中の騒音（建設機械の稼働）</h4>
+            <table class="data-table">
+                <tr>
+                    <th>区分</th>
+                    <th>評価量</th>
+                    <th>予測値</th>
+                    <th>基準値</th>
+                </tr>
+                <tr>
+                    <td rowspan="2">建設作業騒音</td>
+                    <td>L<sub>A5</sub></td>
+                    <td>● dB</td>
+                    <td>85 dB</td>
+                </tr>
+                <tr>
+                    <td>L<sub>Aeq</sub></td>
+                    <td>● dB</td>
+                    <td>● dB</td>
+                </tr>
+            </table>
+            <div class="note">
+                <p>※ L<sub>Aeq</sub>：等価騒音レベル（時間によって変動する騒音レベルを、ある測定時間内の騒音のエネルギーを平均化した騒音値）</p>
+                <p>※ L<sub>5</sub>：A特性騒音レベルの90％レンジの上端値（多数個の騒音値を大きい順に並べた場合に、最高値と最低値の側からそれぞれ5%ずつ除外した値のうち上端の値）</p>
+            </div>
+
+            <h4 style="margin: 20px 0 10px;">施設稼働時の騒音</h4>
+            <table class="data-table">
+                <tr>
+                    <th>時間区分</th>
+                    <th>評価量</th>
+                    <th>予測値</th>
+                    <th>事業による増分</th>
+                    <th>指針値（残留騒音+5dB)</th>
+                </tr>
+                <tr>
+                    <td>昼間</td>
+                    <td rowspan="2">L<sub>Aeq</sub></td>
+                    <td>● dB</td>
+                    <td>● dB</td>
+                    <td>● dB</td>
+                </tr>
+                <tr>
+                    <td>夜間</td>
+                    <td>● dB</td>
+                    <td>● dB</td>
+                    <td>● dB</td>
+                </tr>
+            </table>
+
+            <h3 style="margin-top: 30px; margin-bottom: 15px; color: #00b050;">主な環境保全措置</h3>
+            <ul class="measure-list">
+                <li>低騒音の建設機械の使用を促進します</li>
+                <li>走行ルートの台数配分の検討を行います</li>
+                <li>風力発電機の配置位置は、可能な限り住居等から離れた場所を選定します</li>
+            </ul>
+<br>
+<div class="detail-link">▼詳細は評価書 P●～● に記載</div>
+
+            <a href="#" class="page-top-link">▲ ページTOPへ</a>
+            <div style="clear: both;"></div>
+        </section>
+
+        <!-- 振動 -->
+        <section id="vibration" class="section">
+            <h2 class="section-title">振動</h2>
+            
+            <div class="info-box">
+                <div class="info-box-title">評価結果</div>
+                
+                <h4 style="margin: 15px 0 10px; color: #00b050;">工事中の振動</h4>
+                <p><strong>工事用資材等の搬出入に伴う振動</strong>の予測値は、評価の指標とした要請限度を下回っていることから、基準又は目標との整合が図られているものと考えます。</p>
+                <p>また、環境保全措置を講じることにより、実行可能な範囲で影響の低減が図られているものと考えます。</p>
+            </div>
+
+            <h3 style="margin-top: 30px; margin-bottom: 15px; color: #00b050;">予測結果</h3>
+            <table class="data-table">
+                <tr>
+                    <th>区分</th>
+                    <th>評価量</th>
+                    <th>予測値</th>
+                    <th>基準値</th>
+                </tr>
+                <tr>
+                    <td>建設作業振動</td>
+                    <td>L<sub>10</sub></td>
+                    <td>● dB</td>
+                    <td>75 dB</td>
+                </tr>
+            </table>
+            <div class="note">
+                <p>※ L<sub>10</sub>：振動レベルの80％レンジの上端値（多数個の振動値を大きい順に並べた場合に、最高値と最低値の側からそれぞれ10%ずつ除外した値のうち上端の値）</p>
+            </div>
+
+            <h3 style="margin-top: 30px; margin-bottom: 15px; color: #00b050;">主な環境保全措置</h3>
+            <ul class="measure-list">
+                <li>低振動型の建設機械の使用を促進します</li>
+                <li>走行ルートの台数配分の検討を行います</li>
+            </ul>
+<br>
+<div class="detail-link">▼詳細は評価書 P●～● に記載</div>
+
+            <a href="#" class="page-top-link">▲ ページTOPへ</a>
+            <div style="clear: both;"></div>
+        </section>
+
+        <!-- 超低周波音 -->
+        <section id="infrasound" class="section">
+            <h2 class="section-title">超低周波音</h2>
+            
+            <div class="info-box">
+                <div class="info-box-title">評価結果</div>
+                
+                <h4 style="margin: 15px 0 10px; color: #00b050;">施設稼働時の超低周波音</h4>
+                <p><strong>施設の稼働に伴う超低周波音</strong>の予測値は、超低周波音の知覚の閾値、建具のがたつきがはじまるレベル及び圧迫感・振動感を感じる音圧レベルを下回っていることから、基準又は目標との整合性が図られているものと考えます。</p>
+                <p>また、環境保全措置を講じることにより実行可能な範囲内での影響の低減が図られているものと考えます。</p>
+            </div>
+
+            <h3 style="margin-top: 30px; margin-bottom: 15px; color: #00b050;">予測結果</h3>
+            <table class="data-table">
+                <tr>
+                    <th>時間区分</th>
+                    <th>評価量</th>
+                    <th>予測値</th>
+                    <th>事業による増分</th>
+                    <th>参考値</th>
+                </tr>
+                <tr>
+                    <td>昼間</td>
+                    <td rowspan="2">L<sub>G</sub></td>
+                    <td>● dB</td>
+                    <td>● dB</td>
+                    <td rowspan="2">100 dB</td>
+                </tr>
+                <tr>
+                    <td>夜間</td>
+                    <td>● dB</td>
+                    <td>● dB</td>
+                </tr>
+            </table>
+
+            <h3 style="margin-top: 30px; margin-bottom: 15px; color: #00b050;">主な環境保全措置</h3>
+            <ul class="measure-list">
+                <li>風力発電機の配置位置は、可能な限り住居等から離れた場所を選定します</li>
+            </ul>
+<br>
+<div class="detail-link">▼詳細は評価書 P●～● に記載</div>
+
+            <a href="#" class="page-top-link">▲ ページTOPへ</a>
+            <div style="clear: both;"></div>
+        </section>
+
+        <!-- 水の濁り -->
+        <section id="water" class="section">
+            <h2 class="section-title">水の濁り</h2>
+            
+            <div class="info-box">
+                <div class="info-box-title">評価結果</div>
+                
+                <h4 style="margin: 15px 0 10px; color: #00b050;">造成等の施工による水の濁り</h4>
+                <p>沈砂桝排水の排水量は、降雨条件●mm/hで最大●m³/s、浮遊物質量は●mg/Lと予測されます。排水中の土砂は河川又は沢に到達しないものと予測されることから、水の濁りへの影響は発生しないと考えます。</p>
+                <p>また、環境保全措置を講じることにより実行可能な範囲内での影響の低減が図られているものと考えます。</p>
+            </div>
+
+            <h3 style="margin-top: 30px; margin-bottom: 15px; color: #00b050;">主な環境保全措置</h3>
+            <ul class="measure-list">
+                <li>ヤードや工事用・管理用道路の敷設に伴う樹木の伐採や土地の改変は、最小限にとどめます</li>
+                <li>造成工事にあたっては、沈砂桝等濁水対策工を先行して実施します</li>
+            </ul>
+<br>
+<div class="detail-link">▼詳細は評価書 P●～● に記載</div>
+
+            <a href="#" class="page-top-link">▲ ページTOPへ</a>
+            <div style="clear: both;"></div>
+        </section>
+
+        <!-- 地形及び地質 -->
+        <section id="topography" class="section">
+            <h2 class="section-title">地形及び地質</h2>
+            
+            <div class="info-box">
+                <div class="info-box-title">評価結果</div>
+                
+                <h4 style="margin: 15px 0 10px; color: #00b050;">地形改変及び施設の存在による地形及び地質</h4>
+                <p>切土等の本事業による改変によって、重要な地形・地質に損失を与える可能性はなく、その影響は小さいものと予測されます。また、環境保全措置を講じることにより実行可能な範囲内での影響の低減が図られているものと考えます。</p>
+            </div>
+
+            <h3 style="margin-top: 30px; margin-bottom: 15px; color: #00b050;">主な環境保全措置</h3>
+            <ul class="measure-list">
+                <li>風力発電機ヤードや搬入路等の敷設に伴う土地の改変を必要最小限にとどめます</li>
+            </ul>
+<br>
+<div class="detail-link">▼詳細は評価書 P●～● に記載</div>
+
+            <a href="#" class="page-top-link">▲ ページTOPへ</a>
+            <div style="clear: both;"></div>
+        </section>
+
+        <!-- 風車の影 -->
+        <section id="shadow" class="section">
+            <h2 class="section-title">風車の影</h2>
+            
+            <div class="info-box">
+                <div class="info-box-title">評価結果</div>
+                
+                <h4 style="margin: 15px 0 10px; color: #00b050;">施設の稼働に伴う風車の影</h4>
+                <p>風車の影がかかる時間が最も長い住宅の日影時間は年間●時間、1日最大●分と予測されます。評価の指標とした指針値「実際の気象条件等を考慮しない場合で、年間30時間かつ1日30分を超えないこと」より下回っていることから、基準又は目標との整合性が図られているものと考えます。</p>
+                <p>また、環境保全措置を講じることにより実行可能な範囲内での影響の低減が図られているものと考えます。</p>
+            </div>
+
+            <h3 style="margin-top: 30px; margin-bottom: 15px; color: #00b050;">予測結果</h3>
+            <table class="data-table">
+                <tr>
+                    <th>予測地点</th>
+                    <th>年間</th>
+                    <th>1日最大</th>
+                </tr>
+                <tr>
+                    <td>風車の影がかかる時間が最も長い住宅</td>
+                    <td>● 時間</td>
+                    <td>● 分</td>
+                </tr>
+            </table>
+
+            <h3 style="margin-top: 30px; margin-bottom: 15px; color: #00b050;">主な環境保全措置</h3>
+            <ul class="measure-list">
+                <li>風力発電機の設置位置は可能な限り住居等から離れた場所を選定します</li>
+            </ul>
+<br>
+<div class="detail-link">▼詳細は評価書 P●～● に記載</div>
+
+            <a href="#" class="page-top-link">▲ ページTOPへ</a>
+            <div style="clear: both;"></div>
+        </section>
+
+        <!-- 生物多様性への影響 -->
+        <section id="biodiversity" class="section">
+            <h2 class="section-title">生物多様性への影響</h2>
+            
+            <div class="info-box">
+                <div class="info-box-title">評価結果の概要</div>
+                
+                <p>重要な種や群落、注目すべき生態系（まとまりの場）が存在します。</p>
+
+                <h4 style="margin: 20px 0 10px; color: #00b050;">土地の改変による影響</h4>
+                <p>土地の改変により、影響を受ける可能性が考えられます。</p>
+
+                <h4 style="margin: 20px 0 10px; color: #00b050;">施設による影響</h4>
+                <p>施設が新設されることにより、影響を受ける可能性が考えられます。</p>
+
+                <h4 style="margin: 20px 0 10px; color: #00b050;">工事による影響</h4>
+                <p>工事による外来種の侵入や濁水の発生等により、影響を受ける可能性が考えられます。</p>
+            </div>
+
+            <h3 style="margin-top: 30px; margin-bottom: 15px; color: #00b050;">確認された種の概要</h3>
+            <table class="data-table">
+                <tr>
+                    <th style="width: 15%;">分類</th>
+                    <th style="width: 20%;">確認種数</th>
+                    <th style="width: 20%;">重要種数</th>
+                    <th>重要種の例</th>
+                </tr>
+                <tr>
+                    <td>哺乳類</td>
+                    <td>● 種</td>
+                    <td>● 種</td>
+                    <td>コウモリ類、カモシカ他</td>
+                </tr>
+                <tr>
+                    <td>鳥類</td>
+                    <td>● 種</td>
+                    <td>● 種</td>
+                    <td>クマタカ、オシドリ他</td>
+                </tr>
+                <tr>
+                    <td>爬虫類</td>
+                    <td>● 種</td>
+                    <td>● 種</td>
+                    <td>ニホンイシガメ他</td>
+                </tr>
+                <tr>
+                    <td>両生類</td>
+                    <td>● 種</td>
+                    <td>● 種</td>
+                    <td>トノサマガエル他</td>
+                </tr>
+                <tr>
+                    <td>昆虫類</td>
+                    <td>● 種</td>
+                    <td>● 種</td>
+                    <td>ギフチョウ他</td>
+                </tr>
+                <tr>
+                    <td>魚類</td>
+                    <td>● 種</td>
+                    <td>● 種</td>
+                    <td>サクラマス他</td>
+                </tr>
+                <tr>
+                    <td>底生動物</td>
+                    <td>● 種</td>
+                    <td>● 種</td>
+                    <td>ムカシトンボ他</td>
+                </tr>
+                <tr>
+                    <td>植物</td>
+                    <td>● 種</td>
+                    <td>● 種</td>
+                    <td>リンドウ、エビネ属他</td>
+                </tr>
+            </table>
+
+            <h3 style="margin-top: 30px; margin-bottom: 15px; color: #00b050;">主な環境保全措置</h3>
+            
+            <h4 style="margin: 20px 0 10px; color: #00b050;">○ 土地の改変に対して</h4>
+            <ul class="measure-list">
+                <li>樹木伐採や土地改変を必要最小限とします</li>
+                <li>イヌワシ・クマタカ・渡り鳥・コウモリの移動ルートを避けて設置します</li>
+                <li>改変区域外への立ち入り制限で生息生育環境を保護します</li>
+                <li>南側の尾根を除外し、重要な植物種への影響を回避します</li>
+            </ul>
+
+            <h4 style="margin: 20px 0 10px; color: #00b050;">○ 施設に対して</h4>
+            <ul class="measure-list">
+                <li>ライトアップを行わず、航空障害灯は閃光灯を使用します</li>
+                <li>猛禽類の接近を防ぐため、砂利敷設で植生回復を抑制します</li>
+                <li>バードストライクが懸念される時期に稼働を制限します</li>
+                <li>ブレード等に彩色塗装を施し、鳥類の衝突リスクを低減します</li>
+            </ul>
+
+            <h4 style="margin: 20px 0 10px; color: #00b050;">○ 工事に対して</h4>
+            <ul class="measure-list">
+                <li>防止柵や沈砂桝を設置し、土砂・濁水の流出防止を図ります</li>
+                <li>速やかな転圧・砕石敷設により濁水を抑制します</li>
+                <li>工事用道路の出口で洗浄を行います</li>
+                <li>降雨時にはシート敷設により裸地を被覆し、濁水発生を防止します</li>
+                <li>定期会議で工事関係者への環境保全の周知を徹底します</li>
+            </ul>
+<br>
+<div class="detail-link">▼詳細は評価書 P●～● に記載</div>
+
+            <a href="#" class="page-top-link">▲ ページTOPへ</a>
+            <div style="clear: both;"></div>
+        </section>
+
+        <!-- 景観 -->
+        <section id="landscape" class="section">
+            <h2 class="section-title">景観</h2>
+            
+            <div class="info-box">
+                <div class="info-box-title">評価結果</div>
+                
+                <h4 style="margin: 15px 0 10px; color: #00b050;">主要な眺望点及び景観資源における影響</h4>
+                <p>対象事業実施区域内に主要な眺望地点が存在しないことから、事業の実施により改変を受ける可能性はないと考えます。</p>
+
+                <h4 style="margin: 20px 0 10px; color: #00b050;">主要な眺望点及び身近な景観における影響</h4>
+                <p>鉢伏山の山頂においても最も大きく認識される風力発電機の垂直見込角は●度（落葉期）ですが、登山で利用することの多い着葉期は影響が小さいと考えます。</p>
+            </div>
+
+            <h3 style="margin-top: 30px; margin-bottom: 15px; color: #00b050;">主な環境保全措置</h3>
+            <ul class="measure-list">
+                <li>風力発電機の配置位置は住居等から離れた場所を選定し、なじみやすい明灰色とします</li>
+                <li>切盛法面には適切な緑化を行い、現状の植生への早期回復を図ります</li>
+            </ul>
+<br>
+<div class="detail-link">▼詳細は評価書 P●～● に記載</div>
+
+            <a href="#" class="page-top-link">▲ ページTOPへ</a>
+            <div style="clear: both;"></div>
+        </section>
+
+        <!-- 人と自然との触れ合いの活動の場 -->
+        <section id="recreation" class="section">
+            <h2 class="section-title">人と自然との触れ合いの活動の場</h2>
+            
+            <div class="info-box">
+                <div class="info-box-title">評価結果</div>
+                
+                <h4 style="margin: 15px 0 10px; color: #00b050;">工事用資材等の搬出入</h4>
+                <p>主要な人と自然との触れ合い活動の場は、工事関係車両の主要な走行ルート沿いに位置していますが、環境保全措置を実施することで、アクセス性や利便性の低下を回避または低減できると考えます。</p>
+
+                <h4 style="margin: 20px 0 10px; color: #00b050;">地形改変および施設の存在</h4>
+                <p>●山については、関係機関・施設管理者と協議の上、案内板の整備や周辺の自然についての説明板を設置する等、自然との触れ合い活動を推進します。その他の主要な人と自然との触れ合い活動の場は、事業による直接改変は生じないため、影響はないと考えます。</p>
+            </div>
+
+            <h3 style="margin-top: 30px; margin-bottom: 15px; color: #00b050;">主な環境保全措置</h3>
+            
+            <h4 style="margin: 15px 0 10px; color: #00b050;">工事用資材等の搬出入</h4>
+            <ul class="measure-list">
+                <li>イベント等でアクセスが集中する場合、工事関係車両の走行をできる限り控えます</li>
+                <li>作業の効率化に努めるとともに工事関係車両は適切に運行します</li>
+            </ul>
+
+            <h4 style="margin: 15px 0 10px; color: #00b050;">地形改変および施設の存在</h4>
+            <ul class="measure-list">
+                <li>土地の改変の範囲及び樹木の伐採を最小限にとどめます</li>
+            </ul>
+<br>
+<div class="detail-link">▼詳細は評価書 P●～● に記載</div>
+
+            <a href="#" class="page-top-link">▲ ページTOPへ</a>
+            <div style="clear: both;"></div>
+        </section>
+
+        <!-- 廃棄物等 -->
+        <section id="waste" class="section">
+            <h2 class="section-title">廃棄物等</h2>
+            
+            <div class="info-box">
+                <div class="info-box-title">評価結果</div>
+                
+                <h4 style="margin: 15px 0 10px; color: #00b050;">産業廃棄物・残土</h4>
+                <p>環境保全措置を講じることにより、事業者の実行可能な範囲で低減が図られていると考えます。</p>
+            </div>
+
+            <h3 style="margin-top: 30px; margin-bottom: 15px; color: #00b050;">主な環境保全措置</h3>
+            
+            <h4 style="margin: 15px 0 10px; color: #00b050;">産業廃棄物</h4>
+            <ul class="measure-list">
+                <li>可能な限り工場製作・組立品の割合を増やし、廃棄物の発生量を低減します</li>
+                <li>有効利用が困難なものは、専門の処理会社に委託し適正に処分・処理します</li>
+                <li>既存林道を可能な限り有効活用し、伐採面積を減らして廃棄物の発生量を低減します</li>
+            </ul>
+
+            <h4 style="margin: 15px 0 10px; color: #00b050;">残土</h4>
+            <ul class="measure-list">
+                <li>土地の改変の範囲及び樹木の伐採を最小限にとどめます</li>
+                <li>場内発生土は、埋め戻し・盛土・不陸矯正等に可能な限り利用します</li>
+            </ul>
+<br>
+<div class="detail-link">▼詳細は評価書 P●～● に記載</div>
+
+            <a href="#" class="page-top-link">▲ ページTOPへ</a>
+            <div style="clear: both;"></div>
+        </section>
+
+        <!-- 事後調査計画 -->
+        <section id="followup" class="section">
+            <h2 class="section-title">事後調査計画</h2>
+            
+            <div class="info-box">
+                <div class="info-box-title">事後調査について</div>
+                
+                <p>予測の不確実性の程度が大きい項目について、風力発電所の運転開始前及び開始後に事後調査を実施します。なお、事後調査計画は、専門家の指導及び助言を得ながら、必要に応じて見直すこととしています。</p>
+                <p style="margin-top: 10px;">事後調査の結果は、事後調査報告書として公表します。</p>
+            </div>
+
+            <h3 style="margin-top: 30px; margin-bottom: 15px; color: #00b050;">事後調査計画の内容</h3>
+            <table class="data-table">
+                <tr>
+                    <th colspan="2">項目</th>
+                    <th>実施内容</th>
+                    <th>実施期間・頻度</th>
+                </tr>
+                <tr>
+                    <td>動物</td>
+                    <td>バードストライク<br>バットストライク</td>
+                    <td>●●</td>
+                    <td>●●</td>
+                </tr>
+                <tr>
+                    <td>●●</td>
+                    <td>●●</td>
+                    <td>●●</td>
+                    <td>●●</td>
+                </tr>
+            </table>
+<br>
+<div class="detail-link">▼詳細は評価書 P●～● に記載</div>
+
+            <a href="#" class="page-top-link">▲ ページTOPへ</a>
+            <div style="clear: both;"></div>
+        </section>
+
+        <!-- 質問・意見受付 -->
+        <section id="qa" class="section">
+            <h2 class="section-title">質問・意見受付</h2>
+            
+            <div class="info-box" style="background: linear-gradient(135deg, #f0f9f4 0%, #e6f5ec 100%);">
+                <div class="info-box-title" style="background: linear-gradient(135deg, #00b050 0%, #00843a 100%);">💬 質問について</div>
+                <p>ご質問は、<a href="#" style="color: #00b050; text-decoration: underline; font-weight: bold;">こちら</a>から承ります。チャットが24時間対応いたします。</p>
+            </div>
+
+            <div class="info-box" style="background: linear-gradient(135deg, #fff9f0 0%, #fff5e6 100%); margin-top: 20px;">
+                <div class="info-box-title" style="background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);">✉️ ご意見について</div>
+                <p>皆様からのご意見を受け付けております。<a href="#" style="color: #ff9800; text-decoration: underline; font-weight: bold;">こちら</a>からお願いいたします。</p>
+            </div>
+
+            <a href="#" class="page-top-link">▲ ページTOPへ</a>
+            <div style="clear: both;"></div>
+        </section>
+
+        <!-- フッター -->
+        <footer style="margin-top: 50px; padding: 30px 20px; background-color: #f5f5f5; border-radius: 8px; text-align: center;">
+            <p style="color: #666; font-size: 13px;">本資料に関するお問い合わせは、事業者までご連絡ください。</p>
+            <p style="color: #999; font-size: 12px; margin-top: 15px;">© 2026 （仮称）緑風の丘風力発電事業</p>
+        </footer>
+    </div>
+</body>
+</html>
